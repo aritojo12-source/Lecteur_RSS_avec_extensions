@@ -1,0 +1,311 @@
+/* ═══════════════════════════════════════════════════════════
+   style.css  —  Login & Signup
+   Import dans login.js et signup.js
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg:             #F0EDE8;
+  --card:           #FAFAF8;
+  --text:           #1A1814;
+  --text-muted:     #7A746A;
+  --accent:         #4A6741;
+  --accent-light:   #E8EFE7;
+  --accent2:        #8AB88A;
+  --input-bg:       #F4F2EE;
+  --input-border:   #DDD9D2;
+  --btn-dark:       #1A1814;
+  --btn-dark-txt:   #FAFAF8;
+  --shadow:         0 8px 40px rgba(26,24,20,0.10);
+  --radius:         16px;
+  --radius-sm:      10px;
+}
+
+/* ─── Variables mode sombre ──────────────────────────────────── */
+body.dark {
+  --bg:           #141210;
+  --card:         #1E1C18;
+  --text:         #F0EDE8;
+  --text-muted:   #8A8278;
+  --accent:       #7AAD72;
+  --accent-light: #1E2E1C;
+  --accent2:      #5A8A52;
+  --input-bg:     #252320;
+  --input-border: #302E29;
+  --btn-dark:     #F0EDE8;
+  --btn-dark-txt: #141210;
+  --shadow:       0 8px 40px rgba(0,0,0,0.40);
+}
+
+/* Blobs en mode sombre */
+body.dark::before {
+  background: radial-gradient(circle, #1A2E18 0%, transparent 70%);
+}
+body.dark::after {
+  background: radial-gradient(circle, #2A2218 0%, transparent 70%);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Body ───────────────────────────────────────────────────── */
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+/* Blobs décoratifs */
+body::before {
+  content: '';
+  position: fixed;
+  top: -120px; left: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #D4E8D0 0%, transparent 70%);
+  z-index: 0; pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #E8E0D4 0%, transparent 70%);
+  z-index: 0; pointer-events: none;
+}
+
+/* ─── Carte principale (.Parent) ─────────────────────────────── */
+.Parent {
+  position: relative;
+  z-index: 1;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 48px 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Barre colorée en haut */
+.Parent::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4A6741 0%, #8AB88A 50%, #C8D8A8 100%);
+  border-radius: 24px 24px 0 0;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Titre h2 ───────────────────────────────────────────────── */
+.Parent h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.4px;
+  margin-bottom: 28px;
+}
+
+/* ─── Formulaire ─────────────────────────────────────────────── */
+.formulaire,
+.Parent form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.Parent input {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, background 0.3s, box-shadow 0.2s, color 0.3s;
+}
+.Parent input::placeholder { color: #B5B0A8; }
+.Parent input:focus {
+  border-color: var(--accent);
+  background: var(--input-bg);
+  box-shadow: 0 0 0 3px rgba(74,103,65,0.15);
+}
+
+/* ─── Bouton submit ──────────────────────────────────────────── */
+.Parent button[type="submit"],
+.Parent form button {
+  width: 100%;
+  padding: 14px;
+  background: var(--btn-dark);
+  color: var(--btn-dark-txt);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.Parent button[type="submit"]:hover,
+.Parent form button:hover {
+  background: #2E2B26;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(26,24,20,0.18);
+}
+.Parent button[type="submit"]:active,
+.Parent form button:active {
+  transform: translateY(0);
+}
+
+/* ─── Pied de page (.pied) ───────────────────────────────────── */
+.pied,
+.Parent > nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.pied p,
+.Parent > nav {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* ─── Liens NavLink ──────────────────────────────────────────── */
+.Parent a,
+.pied a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13.5px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.Parent a:hover,
+.pied a:hover {
+  border-color: var(--accent);
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #999;
+    pointer-events: none;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 10px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.input-group input:focus + .input-icon {
+    color: #007bff;
+}
+
+
+/* --------------------------------------ceci c'est le style de flux RSS--------------------------------------------*/
+
+/* Style pour l'en-tête Flux RSS */
+.flux-rss-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+/* Style de l'icône RSS */
+.rss-icon {
+    width: 28px;
+    height: 28px;
+    transition: all 0.3s ease;
+}
+
+/* Style du texte Flux RSS */
+.flux-rss-title {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* Mode clair (par défaut) */
+:root {
+    --text-color: #333;
+    --icon-color: #ff6b35;
+    --title-color: #2c3e50;
+}
+
+.rss-icon {
+    stroke: var(--icon-color);
+}
+
+.flux-rss-title {
+    color: var(--title-color);
+}
+
+/* Mode sombre */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #f5f5f5;
+        --icon-color: #ff8c42;
+        --title-color: #ecf0f1;
+    }
+    
+    .flux-rss-title {
+        color: var(--title-color);
+    }
+    
+    .rss-icon {
+        stroke: var(--icon-color);
+    }
+}
+
+/* Animation au survol */
+.flux-rss-header:hover .rss-icon {
+    transform: scale(1.1);
+    stroke: #ff8c42;
+}
+
+.flux-rss-header:hover .flux-rss-title {
+    color: #ff8c42;
+}

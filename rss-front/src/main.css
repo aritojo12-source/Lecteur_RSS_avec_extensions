@@ -1,0 +1,413 @@
+/* ═══════════════════════════════════════════════════════════
+   App.css  —  Home (RSS Reader)
+   Import dans home.js
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Variables mode clair ───────────────────────────────────── */
+:root {
+  --bg:             #F0EDE8;
+  --surface:        #FAFAF8;
+  --surface2:       #F4F2EE;
+  --border:         #E2DDD7;
+  --text:           #1A1814;
+  --text-muted:     #7A746A;
+  --accent:         #4A6741;
+  --accent-light:   #E8EFE7;
+  --accent2:        #8AB88A;
+  --danger:         #C0392B;
+  --danger-light:   #FDECEA;
+  --btn-dark:       #1A1814;
+  --btn-dark-txt:   #FAFAF8;
+  --shadow-sm:      0 2px 8px  rgba(26,24,20,0.07);
+  --shadow-md:      0 6px 24px rgba(26,24,20,0.10);
+  --radius:         14px;
+  --radius-sm:      10px;
+}
+
+/* ─── Variables mode sombre ──────────────────────────────────── */
+body.dark {
+  --bg:             #141210;
+  --surface:        #1E1C18;
+  --surface2:       #252320;
+  --border:         #302E29;
+  --text:           #F0EDE8;
+  --text-muted:     #8A8278;
+  --accent:         #7AAD72;
+  --accent-light:   #1E2E1C;
+  --accent2:        #5A8A52;
+  --danger:         #E05C50;
+  --danger-light:   #2E1A18;
+  --btn-dark:       #F0EDE8;
+  --btn-dark-txt:   #141210;
+  --shadow-sm:      0 2px 8px  rgba(0,0,0,0.30);
+  --shadow-md:      0 6px 24px rgba(0,0,0,0.40);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ─── Conteneur global ───────────────────────────────────────── */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TOP BAR
+   ══════════════════════════════════════════════════════════════ */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+  margin: 0 -24px 32px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* Titre RSS Reader */
+.top-bar .title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+/* Groupe de boutons à droite */
+.top-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Email / user */
+.top-bar > div > span {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  transition: background 0.3s;
+}
+
+/* Bouton dark mode */
+.top-bar .dark-btn {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.top-bar .dark-btn:hover {
+  background: var(--border);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* Bouton Favoris */
+.top-bar button:not(.dark-btn):not([style*="marginLeft"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1.5px solid var(--accent2);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.top-bar button:not(.dark-btn):not([style*="marginLeft"]):hover {
+  background: #daeeda;
+  transform: translateY(-1px);
+}
+
+/* Bouton Logout */
+.top-bar button[style*="marginLeft"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.top-bar button[style*="marginLeft"]:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+  border-color: var(--danger);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BARRE DE RECHERCHE
+   ══════════════════════════════════════════════════════════════ */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 8px 8px 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  outline: none;
+}
+.search input::placeholder { color: #B5B0A8; }
+
+.search button {
+  background: var(--btn-dark);
+  color: var(--btn-dark-txt);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 22px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.search button:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(26,24,20,0.18);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HISTORIQUE
+   ══════════════════════════════════════════════════════════════ */
+.history-container {
+  margin-bottom: 32px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.history-header h3 {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Ligne décorative après le titre */
+.history-header h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--border);
+}
+
+.clear-btn {
+  background: var(--danger-light) !important;
+  color: var(--danger) !important;
+  border: 1.5px solid var(--danger) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 5px 12px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s !important;
+}
+.clear-btn:hover {
+  background: #f9d5d2 !important;
+  transform: translateY(-1px) !important;
+}
+
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history button {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.history button:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent2);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GRILLE D'ARTICLES
+   ══════════════════════════════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+  padding-right: 6px;
+  /* Scrollbar stylisée */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Scrollbar Webkit (Chrome, Safari) */
+.grid::-webkit-scrollbar {
+  width: 6px;
+}
+.grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.grid::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+.grid::-webkit-scrollbar-thumb:hover {
+  background: var(--accent2);
+}
+
+/* ─── Carte article ──────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s, background 0.3s;
+  animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: var(--accent2);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Image de la carte */
+.card-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Corps de la carte */
+.card-body {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card-body h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.card-body p {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Lien "Lire l'article" */
+.card-body a {
+  display: inline-block;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+  margin-top: auto;
+}
+.card-body a:hover {
+  border-color: var(--accent);
+}
+
+/* Bouton Favori */
+.card-body button {
+  align-self: flex-start;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.card-body button:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent2);
+  transform: translateY(-1px);
+}

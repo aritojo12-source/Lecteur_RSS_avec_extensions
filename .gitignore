@@ -1,0 +1,17 @@
+# Node modules
+node_modules/
+**/node_modules/
+
+# Lock files (optionnel)
+package-lock.json
+**/package-lock.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
