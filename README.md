@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📡 RSS Reader
+# RSS Reader
 
 **Application desktop multiplateforme de lecture de flux RSS**
 
@@ -39,7 +39,7 @@
 
 RSS Reader est une application desktop **100 % autonome** permettant de lire des flux RSS depuis n'importe quelle source. Développée avec React pour le frontend, Express pour le backend et Electron pour l'empaquetage desktop, elle fonctionne nativement sur **Windows, macOS et Linux** sans aucune dépendance externe à installer.
 
-> **✅ Aucun serveur externe requis** — La base de données SQLite est embarquée directement dans l'application. Pas de MongoDB, pas de MySQL, pas de configuration supplémentaire.
+> ** Aucun serveur externe requis** — La base de données SQLite est embarquée directement dans l'application. Pas de MongoDB, pas de MySQL, pas de configuration supplémentaire.
 
 ---
 
@@ -47,13 +47,13 @@ RSS Reader est une application desktop **100 % autonome** permettant de lire des
 
 | Fonctionnalité | Description |
 |---|---|
-| 🔐 Authentification | Inscription et connexion par email / mot de passe |
-| 📰 Lecteur RSS | Chargement de n'importe quel flux RSS via son URL |
-| 🖼️ Affichage enrichi | Articles avec image, titre et date en français |
-| ⭐ Favoris | Ajout et suppression d'articles favoris persistés en base |
-| 🕘 Historique | 5 dernières URLs RSS consultées, mémorisées localement |
-| 🌙 Thème | Mode sombre / mode clair avec mémorisation de la préférence |
-| 🖥️ Desktop natif | Application installable grâce à Electron |
+| Authentification | Inscription et connexion par email / mot de passe |
+| Lecteur RSS | Chargement de n'importe quel flux RSS via son URL |
+| Affichage enrichi | Articles avec image, titre et date en français |
+| Favoris | Ajout et suppression d'articles favoris persistés en base |
+| Historique | 5 dernières URLs RSS consultées, mémorisées localement |
+| Thème | Mode sombre / mode clair avec mémorisation de la préférence |
+| Desktop natif | Application installable grâce à Electron |
 
 ---
 
@@ -131,7 +131,7 @@ Le composant racine configure 5 routes. Toute URL non reconnue redirige vers la 
 
 Envoie une requête `POST /login`. En cas de succès (`"Success"`), l'email est stocké dans le `localStorage` (clé `"user"`) et l'utilisateur est redirigé vers `/home`.
 
-> **⚠️ Sécurité** — Les mots de passe sont actuellement comparés en clair côté backend. Pour une mise en production, utiliser **bcrypt** pour le hachage.
+> ** Sécurité** — Les mots de passe sont actuellement comparés en clair côté backend. Pour une mise en production, utiliser **bcrypt** pour le hachage.
 
 ### 3.3 `Sinup.js` — Inscription
 
@@ -149,7 +149,7 @@ Page principale de l'application. Responsabilités :
 
 Chaque article affiché contient une image (si disponible dans le flux), un titre, la date formatée en français et un lien vers l'article original.
 
-> **🐛 Bug connu** — L'appel `axios.post()` dans `addFavorite()` n'est pas précédé de `await`. La promesse n'est pas attendue, ce qui rend silencieuses les erreurs éventuelles.
+> ** Bug connu** — L'appel `axios.post()` dans `addFavorite()` n'est pas précédé de `await`. La promesse n'est pas attendue, ce qui rend silencieuses les erreurs éventuelles.
 
 ### 3.5 `Favorites.js` — Gestion des favoris
 
@@ -243,7 +243,7 @@ La base SQLite est stockée dans le dossier `userData` d'Electron, qui persiste 
 | **macOS** | `~/Library/Application Support/rss-reader/rss_reader.db` |
 | **Linux** | `~/.config/rss-reader/rss_reader.db` |
 
-> **💾 Persistance garantie** — Stocker la DB dans `userData` assure que les comptes et favoris ne sont jamais perdus lors d'une mise à jour de l'application.
+> ** Persistance garantie** — Stocker la DB dans `userData` assure que les comptes et favoris ne sont jamais perdus lors d'une mise à jour de l'application.
 
 ### 5.3 Scripts de build
 
@@ -354,6 +354,6 @@ Ce projet est distribué sous **licence MIT**. Vous êtes libre de l'utiliser, l
 
 <div align="center">
 
-*Développé avec ❤️ — React · Express · SQLite · Electron*
+*Développé avec — React · Express · SQLite · Electron*
 
 </div>
